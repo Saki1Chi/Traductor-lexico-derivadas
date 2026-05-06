@@ -100,6 +100,20 @@ x^2 * ln(x) - sqrt(x^3 + 1)
 7.  Salir
 ```
 
+### Sombreado de área (opción 5)
+
+Al elegir la opción 5, el programa pregunta si se desea sombrear el área bajo la curva en un intervalo:
+
+```
+¿Sombrear el area bajo la curva en un intervalo? [s/N]: s
+Limite inferior  a = -2
+Limite superior  b =  2
+```
+
+- Si se responde `s` y el intervalo es válido (`a < b`), ambas gráficas muestran el área sombreada con líneas verticales punteadas en `a` y `b`.
+- Si se omite (`N` o Enter), las gráficas se generan normalmente sin sombreado.
+- El rango visible del eje X se expande automáticamente si el intervalo indicado queda fuera de `(-5, 5)`.
+
 ---
 
 ## Ejemplos de salida

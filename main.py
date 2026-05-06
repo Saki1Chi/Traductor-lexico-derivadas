@@ -185,6 +185,22 @@ def _menu_loop(expr_str, tokens, tree):
         elif opt == '5':
             if last_orig is None or last_result is None:
                 print("  Primero deriva (1) o integra (2) la expresion."); continue
+
+            # Preguntar si se desea sombrear un área
+            fill_interval = None
+            try:
+                shade = input("\n  ¿Sombrear el area bajo la curva en un intervalo? [s/N]: ").strip().lower()
+                if shade == 's':
+                    a_str = input("  Limite inferior  a = ").strip()
+                    b_str = input("  Limite superior  b = ").strip()
+                    a_val, b_val = float(a_str), float(b_str)
+                    if a_val >= b_val:
+                        print("  El limite inferior debe ser menor que el superior. Se omite el sombreado.")
+                    else:
+                        fill_interval = (a_val, b_val)
+            except (ValueError, EOFError, KeyboardInterrupt):
+                print("  Valores no validos. Se omite el sombreado.")
+
             print(f"\n  Fase 4 · {'Generacion de grafica':<32} ", end='', flush=True)
             try:
                 orig_expr,   orig_label   = last_orig
@@ -197,7 +213,8 @@ def _menu_loop(expr_str, tokens, tree):
                     fname = "grafica_integral.png"
                 path = plot_both(orig_expr, result_expr,
                                  orig_label, result_label,
-                                 title, filename=fname)
+                                 title, filename=fname,
+                                 fill_interval=fill_interval)
                 print("OK")
                 last_plot = path
                 _open_image(path)
